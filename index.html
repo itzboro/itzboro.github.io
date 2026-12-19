@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eeeae0">
+<title>BORO HQ — Digital Headquarters</title>
+<meta name="description" content="Boro builds websites and software in Ghana. StudyDesk for Windows is available now. Hire Boro for websites, tools, graphics and video.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BORO HQ — Digital Headquarters">
+<meta property="og:description" content="Websites that work, plus software like StudyDesk for Windows.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23171916'/%3E%3Cpath d='M17 12h17c12 0 18 6 18 15 0 6-3 10-8 12 7 2 10 6 10 12 0 9-7 14-19 14H17z' fill='%23eeeae0'/%3E%3Cpath d='M28 22v32h8c6 0 9-3 9-8s-3-8-9-8h-8m0-16h7c5 0 8 2 8 6s-3 7-8 7h-7' fill='none' stroke='%23c7f34a' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#eeeae0; --ink:#171916; --acid:#c7f34a;
+  --navy:#111d35; --blue:#294a78; --orange:#ff7438;
+  --oxblood:#571d2b; --apricot:#f2b68f; --cyan:#21d8e8;
+  --forest:#183d32; --beige:#e7dcc4; --purple:#9a6cff;
+  --line:rgba(23,25,22,.2); --serif:Georgia,"Times New Roman",serif;
+  --sans:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button,a{ -webkit-tap-highlight-color:transparent}
+.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid var(--line);position:relative;z-index:5;background:rgba(238,234,224,.94);backdrop-filter:blur(12px)}
+.logo{font-weight:900;letter-spacing:-.08em;font-size:25px}.logo span{color:#7c9d14}
+.nav{display:flex;gap:30px;align-items:center;font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.nav a{opacity:.72}.nav a:hover{opacity:1}
+.nav-cta{background:var(--ink);color:var(--paper);padding:13px 18px;border-radius:2px}
+.menu{display:none;background:none;border:0;font-size:25px}
+.hero{min-height:690px;position:relative;display:grid;grid-template-columns:1fr .9fr;align-items:center;padding:75px 8vw 90px;overflow:hidden}
+.hero-copy{position:relative;z-index:2;max-width:680px}
+.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:800;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:28px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(62px,9vw,132px);line-height:.83;letter-spacing:-.095em;margin:34px 0 28px;font-weight:900;max-width:760px}
+.hero h1 em{font-family:var(--serif);font-weight:400;letter-spacing:-.09em}
+.hero h1 .marked{position:relative;white-space:nowrap}
+.hero h1 .marked:after{content:"";position:absolute;left:2%;right:-3%;height:12px;bottom:-9px;background:var(--acid);transform:rotate(-2deg);z-index:-1}
+.hero-lede{font-size:17px;line-height:1.65;max-width:440px;color:#4f514a}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;padding:16px 20px;border:1px solid var(--ink);font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;transition:.2s}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--acid);color:var(--ink);border-color:var(--acid);transform:translateY(-3px)}
+.btn.secondary:hover{background:var(--ink);color:var(--paper)}
+.hero-art{height:560px;position:relative;margin-right:-18vw;display:flex;align-items:center;justify-content:center}
+.paper-sheet{position:absolute;width:78%;height:80%;right:15%;top:8%;background:#d8d1c3;transform:rotate(7deg);box-shadow:0 25px 60px #29271f2b;background-image:repeating-linear-gradient(0deg,transparent 0 3px,#9d978c10 4px)}
+.hero-photo{width:95%;height:85%;position:relative;overflow:hidden;transform:rotate(-5deg);box-shadow:0 30px 70px #1719163b;background:#a7a18f}
+.hero-photo svg{width:100%;height:100%;display:block}
+.photo-label{position:absolute;bottom:22px;left:22px;background:var(--paper);padding:12px 15px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.hero-stamp{position:absolute;right:8%;top:3%;width:110px;height:110px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;text-align:center;font-size:10px;letter-spacing:.1em;text-transform:uppercase;transform:rotate(13deg);background:var(--acid);font-weight:800}
+.ticker{background:var(--ink);color:var(--paper);padding:17px 0;overflow:hidden;white-space:nowrap;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.ticker span{display:inline-block;padding-left:3vw;animation:marquee 28s linear infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.section{padding:105px 8vw}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:45px}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;opacity:.65}
+.section h2{font-size:clamp(42px,6vw,78px);line-height:.92;letter-spacing:-.075em;margin:15px 0 0;max-width:720px}
+.section-intro{max-width:320px;line-height:1.6;font-size:14px;opacity:.75}
+.apps{background:var(--navy);color:#f3f0e9;position:relative;overflow:hidden}
+.apps:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 42px,#ffffff08 43px 44px);pointer-events:none}
+.apps .section-head,.apps .app-grid{position:relative;z-index:1}
+.apps .section-intro{color:#c5ccda}
+.app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.app-card{background:#203452;border:1px solid #ffffff24;min-height:350px;padding:20px;display:flex;flex-direction:column;transition:.25s}
+.app-card:hover{transform:translateY(-7px);border-color:var(--orange)}
+.app-art{height:175px;display:grid;place-items:center;position:relative;overflow:hidden;background:#314d73;margin-bottom:20px}
+.app-art:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:var(--orange);right:-42px;top:-55px;opacity:.9}
+.app-art .device{position:relative;z-index:1;width:105px;height:145px;border:5px solid #101a2b;border-radius:18px;background:#f2eee5;transform:rotate(-9deg);box-shadow:18px 18px 0 #0b1425}
+.device:before{content:"";display:block;width:36px;height:5px;background:#17243a;border-radius:5px;margin:8px auto}
+.device:after{content:"";display:block;width:65px;height:65px;background:var(--acid);border-radius:50%;margin:16px auto}
+.app-card:nth-child(2) .app-art{background:#a5a7a1}.app-card:nth-child(2) .app-art:after{background:var(--cyan)}
+.app-card:nth-child(2) .device{width:180px;height:115px;border-radius:8px;transform:rotate(4deg)}
+.app-card:nth-child(2) .device:after{width:90px;height:42px;border-radius:4px}
+.app-card:nth-child(3) .app-art{background:#5a2632}.app-card:nth-child(3) .app-art:after{background:var(--apricot)}
+.app-card h3{font-size:24px;letter-spacing:-.05em;margin:0 0 8px}
+.app-card p{font-size:13px;line-height:1.55;color:#c4ccda;margin:0 0 20px}
+.app-meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;border-top:1px solid #ffffff24;padding-top:15px;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#c4ccda}
+.text-link{color:var(--orange);font-weight:800}
+.projects{background:#e4ddd0;background-image:radial-gradient(#403b3012 .7px,transparent .7px);background-size:5px 5px}
+.project-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.project-feature{min-height:500px;background:var(--oxblood);color:#fff0e4;position:relative;overflow:hidden;padding:32px;display:flex;flex-direction:column;justify-content:space-between}
+.project-feature:before{content:"";position:absolute;width:470px;height:470px;border-radius:50%;right:-100px;top:50px;background:var(--cyan);opacity:.95}
+.project-feature:after{content:"";position:absolute;width:300px;height:390px;right:7%;top:16%;background:linear-gradient(130deg,#fff9,#fff1 25%,#1118 26%,#1112 60%,#fff8);border:2px solid #ffffff70;transform:rotate(23deg);border-radius:48% 48% 18% 18%;box-shadow:20px 30px 50px #0005}
+.project-feature>*{position:relative;z-index:1}
+.project-feature .project-title{font-size:clamp(42px,6vw,78px);line-height:.85;letter-spacing:-.08em;max-width:450px;margin:40px 0}
+.project-feature .project-title em{font-family:var(--serif);font-weight:400}
+.project-side{display:grid;grid-template-rows:1fr 1fr;gap:18px}
+.project-tile{padding:27px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.project-tile.one{background:var(--forest);color:var(--beige)}
+.project-tile.two{background:#d5c8b0;color:#1d211b}
+.project-tile h3{font-size:36px;line-height:.9;letter-spacing:-.07em;max-width:250px;margin:20px 0}
+.project-tile .orb{position:absolute;width:170px;height:170px;border-radius:50%;right:-35px;bottom:-45px;background:var(--purple);opacity:.95}
+.project-tile.two .orb{background:var(--orange);width:125px;height:125px}
+.services{background:#f3b68f;color:#29171a;position:relative;overflow:hidden}
+.services:after{content:"";position:absolute;right:-10vw;top:8%;width:40vw;height:40vw;border:1px solid #571d2b55;border-radius:50%;box-shadow:0 0 0 35px #571d2b0a,0 0 0 70px #571d2b0a;pointer-events:none}
+.service-list{border-top:1px solid #571d2b55;position:relative;z-index:1}
+.service{display:grid;grid-template-columns:70px 1fr auto;gap:20px;align-items:center;padding:25px 0;border-bottom:1px solid #571d2b55}
+.service-no{font-family:var(--serif);font-style:italic;font-size:20px;opacity:.6}
+.service h3{font-size:clamp(25px,3vw,42px);letter-spacing:-.06em;margin:0}
+.service p{font-size:13px;margin:7px 0 0;opacity:.7}
+.service-arrow{width:48px;height:48px;border:1px solid #571d2b;border-radius:50%;display:grid;place-items:center;font-size:22px;transition:.2s}
+.service:hover .service-arrow{background:var(--cyan);transform:rotate(45deg)}
+.about{background:var(--forest);color:var(--beige);display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
+.about h2{font-family:var(--serif);font-weight:400;letter-spacing:-.06em}
+.about-copy{font-size:16px;line-height:1.75;max-width:520px;color:#d6cdb9}
+.about-note{border:1px solid #e7dcc455;padding:30px;transform:rotate(2deg);background:#234d3f;box-shadow:14px 14px 0 #102b22}
+.about-note strong{font-size:clamp(32px,4vw,56px);line-height:.95;letter-spacing:-.07em;display:block;margin:20px 0}
+.about-note small{font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.contact{background:#171916;color:#eeeae0;display:grid;grid-template-columns:1fr 1fr;gap:8vw}
+.contact h2{font-size:clamp(48px,7vw,90px)}
+.contact p{color:#b8b8ae;line-height:1.7;max-width:400px}
+.contact-form{display:grid;gap:13px}
+.contact-form input,.contact-form textarea,.contact-form select{background:#242720;border:1px solid #51544b;color:#eeeae0;padding:16px;width:100%;outline:none}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--acid)}
+.contact-form textarea{min-height:120px;resize:vertical}
+.contact-form button{background:var(--acid);color:#171916;border:0;padding:17px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;cursor:pointer}
+.footer{background:#111;color:#aaa;padding:25px 8vw;display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:11px}
+.footer .logo{color:#eeeae0}
+@media(max-width:850px){
+ .nav{display:none;position:absolute;top:73px;left:0;right:0;background:var(--paper);padding:24px 6vw;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+ .nav.open{display:flex}.menu{display:block}
+ .hero{grid-template-columns:1fr;padding:65px 7vw 40px;min-height:auto}
+ .hero-art{height:360px;margin:30px -13vw 0 0}.hero-photo{width:88%;height:88%}
+ .hero-stamp{right:8%;top:0;width:85px;height:85px}
+ .section{padding:75px 7vw}.section-head{display:block}.section-intro{margin-top:20px}
+ .app-grid{grid-template-columns:1fr 1fr}.project-layout{grid-template-columns:1fr}
+ .project-feature{min-height:420px}.project-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .about,.contact{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:540px){
+ .topbar{padding:0 6vw;height:65px}.nav{top:64px}
+ .hero h1{font-size:clamp(58px,17vw,90px)}
+ .hero-art{height:290px;margin-right:-18vw}
+ .app-grid{grid-template-columns:1fr}.app-card{min-height:320px}
+ .project-feature{min-height:380px;padding:24px}.project-feature:before{width:330px;height:330px;right:-100px}
+ .project-feature:after{width:210px;height:280px;right:2%}
+ .project-side{grid-template-columns:1fr}
+ .service{grid-template-columns:35px 1fr auto;gap:10px}.service-arrow{width:38px;height:38px}
+ .footer{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* V3: content-led visual system — no unrelated decorative objects */
+.boro-workbench{position:relative;display:flex;flex-direction:column;gap:12px;padding:clamp(14px,2vw,24px);background:#d7d1c5;border:1px solid rgba(23,25,22,.22);color:#171916;box-shadow:12px 12px 0 #171916;min-height:390px;overflow:hidden}
+.workbench-topline,.workbench-caption,.edit-head{display:flex;justify-content:space-between;gap:12px;font:700 9px/1.3 ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em}
+.workbench-screen{background:#111d35;color:#f3f0e8;border:5px solid #171916;min-height:245px;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.screen-bar{height:25px;background:#e8e4da;color:#171916;display:flex;align-items:center;gap:5px;padding:0 9px}
+.screen-dot{width:6px;height:6px;border-radius:50%;background:#8a8d88}
+.screen-url{font:9px ui-monospace,monospace;margin-left:8px;opacity:.7}
+.screen-layout{display:grid;grid-template-columns:38px 1fr;min-height:215px}
+.screen-sidebar{border-right:1px solid rgba(255,255,255,.16);display:flex;align-items:center;flex-direction:column;gap:19px;padding:13px 0}
+.screen-sidebar b{font:800 16px Georgia;color:#ff7438}
+.screen-sidebar i{width:12px;height:12px;border:1px solid rgba(255,255,255,.45);display:block}
+.screen-main{padding:clamp(17px,3vw,29px)}
+.screen-kicker{font:700 8px ui-monospace,monospace;letter-spacing:.16em;color:#ff9a6c}
+.screen-heading{font:500 clamp(25px,4vw,43px)/.98 Georgia,serif;letter-spacing:-.04em;margin:13px 0 18px}
+.screen-rule{height:1px;background:rgba(255,255,255,.28);max-width:300px}
+.screen-panels{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.screen-panels span{border:1px solid rgba(255,255,255,.32);padding:6px 8px;font:700 7px ui-monospace,monospace;letter-spacing:.08em}
+.workbench-caption{color:#333;opacity:.8}
+.workbench-edit{background:#f1eee6;border:1px solid #171916;padding:10px 12px}
+.edit-head{font-size:8px;margin-bottom:9px}
+.edit-head span{opacity:.55}
+.edit-track{display:flex;gap:4px;height:10px;margin:5px 0}
+.edit-track i{display:block;background:#294a78;height:100%;width:18%}
+.edit-track i:nth-child(2){background:#ff7438;width:26%}
+.edit-track i:nth-child(3){background:#183d32;width:13%}
+.edit-track i:nth-child(4){background:#294a78;width:21%}
+.edit-track i:nth-child(5){background:#571d2b;width:12%}
+.edit-track.second i{background:#9a6cff;width:24%}
+.edit-track.second i:nth-child(2){background:#c7f34a;width:33%}
+.edit-track.second i:nth-child(3){background:#ff7438;width:17%}
+@media(max-width:650px){.boro-workbench{min-height:340px;box-shadow:7px 7px 0 #171916}.workbench-caption{font-size:7px}.screen-main{padding:17px}.screen-heading{font-size:30px}}
+
+
+/* V4 — expressive visuals with a clear relationship to BORO's work */
+.app-art:after{display:none}
+.app-art{background:#263d5e}
+.app-visual{isolation:isolate}
+.app-visual:before{content:"";position:absolute;inset:13px;border:1px solid #ffffff35;pointer-events:none}
+.mini-interface{position:relative;z-index:1;width:105px;height:135px;background:#f0ece2;color:#172036;border:5px solid #101a2b;border-radius:13px;padding:12px;transform:rotate(-7deg);box-shadow:14px 13px 0 #0b1425}
+.mini-interface b{font:900 20px Arial;color:#f06b37;display:block;margin-bottom:20px}
+.mini-interface i{display:block;height:5px;background:#aeb8c2;margin:8px 0;width:80%}
+.mini-interface i:nth-of-type(2){width:55%;background:#c7f34a}
+.mini-interface span{position:absolute;bottom:10px;left:12px;font:700 7px ui-monospace,monospace}
+.visual-index{position:absolute;right:14px;bottom:10px;font:700 10px ui-monospace,monospace;color:#fff;z-index:2;opacity:.8}
+.desktop-visual{background:#a6aaa5}
+.desktop-window{position:relative;z-index:1;width:78%;height:116px;background:#f1eee6;border:5px solid #172036;transform:rotate(3deg);box-shadow:12px 12px 0 #263d5e}
+.window-bar{height:22px;background:#172036;color:#f1eee6;padding:6px 8px;font:700 7px ui-monospace,monospace;letter-spacing:.1em}
+.window-body{padding:13px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.window-body i{height:27px;background:#d6d0c3;border-left:3px solid #ff7438}
+.window-body i:nth-child(2){border-color:#c7f34a}.window-body i:nth-child(3){border-color:#9a6cff}
+.window-body b{grid-column:1/-1;font:700 8px ui-monospace,monospace;letter-spacing:.13em;color:#172036;margin-top:3px}
+.web-visual{background:#5a2632}
+.web-panels{position:absolute;left:13%;top:22%;width:62%;height:58%;display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr;gap:6px;transform:rotate(-5deg)}
+.web-panels i{background:#f2b68f;border:1px solid #fff8}
+.web-panels i:first-child{grid-row:span 2;background:#f1eee6}
+.web-panels i:last-child{background:#21d8e8}
+.web-label{position:absolute;right:10%;top:32%;font:900 15px/.9 Arial;color:#fff;letter-spacing:-.05em;z-index:2}
+.project-feature:before,.project-feature:after{display:none}
+.project-feature{background:#571d2b}
+.project-screen{background:#111d35;border:1px solid #ffffff50;box-shadow:13px 13px 0 #32101a;transform:rotate(-2deg);margin:18px 0 30px;min-height:290px}
+.project-screen-top{display:flex;justify-content:space-between;gap:8px;padding:11px 13px;background:#e7dcc4;color:#171916;font:700 8px ui-monospace,monospace;letter-spacing:.1em}
+.project-screen-body{display:grid;grid-template-columns:42px 1fr;min-height:245px;color:#f3f0e9}
+.project-screen-side{border-right:1px solid #ffffff2c;display:flex;align-items:center;flex-direction:column;gap:20px;padding:17px 0}
+.project-screen-side b{color:#ff7438}.project-screen-side i{width:12px;height:12px;border:1px solid #ffffff70}
+.project-screen-content{padding:25px}
+.project-screen-content>span{font:700 8px ui-monospace,monospace;letter-spacing:.14em;color:#ff9a6c}
+.project-screen-content strong{display:block;font:500 clamp(26px,3.5vw,46px)/.95 Georgia,serif;letter-spacing:-.05em;margin:20px 0}
+.project-screen-content em{font-weight:400}
+.screen-blocks{display:flex;gap:7px}
+.screen-blocks i{height:24px;width:22%;background:#294a78}
+.screen-blocks i:nth-child(2){background:#ff7438;width:32%}
+.screen-blocks i:nth-child(3){background:#c7f34a;width:16%}
+.project-tile.one{background:#183d32}
+.project-tile.two{background:#d5c8b0}
+.project-tile h3{position:relative;z-index:2;margin-top:auto}
+.web-stack{position:absolute;right:25px;top:65px;width:125px;height:85px;transform:rotate(8deg)}
+.web-stack i{position:absolute;inset:0;border:1px solid #e7dcc4;background:#285446}
+.web-stack i:nth-child(2){transform:translate(-9px,9px);background:#21483b}
+.web-stack i:nth-child(3){transform:translate(-18px,18px);background:#183d32}
+.timeline-art{position:absolute;right:20px;top:72px;width:145px;display:flex;flex-wrap:wrap;gap:5px;transform:rotate(-5deg)}
+.timeline-art i{height:10px;width:34%;background:#571d2b}
+.timeline-art i:nth-child(2){width:55%;background:#ff7438}
+.timeline-art i:nth-child(3){width:44%;background:#294a78}
+.timeline-art i:nth-child(4){width:30%;background:#9a6cff}
+.timeline-art i:nth-child(5){width:57%;background:#183d32}
+.services:after{content:"";position:absolute;right:-10vw;top:8%;width:40vw;height:40vw;border:1px solid #571d2b55;border-radius:50%;box-shadow:0 0 0 35px #571d2b0a,0 0 0 70px #571d2b0a;pointer-events:none}
+@media(max-width:540px){.project-screen{min-height:250px}.project-screen-body{min-height:205px}.project-screen-content{padding:18px}.web-stack{right:18px;top:70px;transform:scale(.8) rotate(8deg);transform-origin:top right}.timeline-art{right:10px;top:68px;transform:scale(.8) rotate(-5deg);transform-origin:top right}}
+
+
+/* V5: privacy, legal-draft and accessibility layer */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:#fff;color:#111;padding:12px 16px;border:2px solid #111}
+.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid #ff7438!important;outline-offset:3px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.form-consent{display:flex;align-items:flex-start;gap:10px;color:#eeeae0;font-size:12px;line-height:1.5}
+.form-consent input{width:18px;height:18px;flex:0 0 auto;margin:1px 0}
+.form-consent a{text-decoration:underline;text-underline-offset:3px}
+.form-note{color:#f2b68f;font-size:11px;line-height:1.5}
+.policy-hub{background:#e7dcc4;color:#171916;padding:100px 8vw;display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw}
+.policy-intro{position:sticky;top:35px;align-self:start}
+.policy-intro h2{font-size:clamp(54px,7vw,92px);line-height:.88;letter-spacing:-.08em;margin:25px 0}
+.policy-intro h2 em{font-family:Georgia,serif;font-weight:400}
+.policy-intro p{max-width:340px;line-height:1.7;color:#55564e}
+.policy-list details{border-top:1px solid #17191655;padding:20px 0}
+.policy-list details:last-of-type{border-bottom:1px solid #17191655}
+.policy-list summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:18px;font-weight:800}
+.policy-list summary::-webkit-details-marker{display:none}
+.policy-list summary span{font:700 10px ui-monospace,monospace;opacity:.65}
+.policy-copy{padding:18px 0 4px;max-width:720px;color:#42443d;font-size:13px;line-height:1.75}
+.policy-copy p{margin:0 0 13px}
+.policy-copy strong{color:#171916}
+.policy-copy em{font-style:normal;font-weight:700;color:#7a3d25}
+.policy-copy a,.policy-meta a{text-decoration:underline;text-underline-offset:3px}
+.text-button{background:none;border:0;padding:0;color:#171916;text-decoration:underline;cursor:pointer;font-weight:700}
+.policy-meta{margin-top:24px;font-size:12px;line-height:1.65;color:#55564e}
+.policy-meta a{font-weight:700;color:#171916}
+.footer-policies{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;font-size:11px}
+.footer-policies a,.footer-policies button{text-decoration:underline;text-underline-offset:3px;background:none;border:0;color:inherit;padding:0;cursor:pointer}
+.privacy-banner{position:fixed;z-index:100;left:18px;right:18px;bottom:18px;max-width:720px;margin:auto;background:#171916;color:#eeeae0;padding:18px 20px;box-shadow:0 12px 40px #0005;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.privacy-banner[hidden],.privacy-dialog[hidden]{display:none}
+.privacy-banner p{font-size:12px;line-height:1.5;color:#c8c8bd;margin:5px 0 0}
+.privacy-actions{display:flex;gap:8px;flex-shrink:0}
+.privacy-actions button,.privacy-dialog-card>button:last-child{background:#c7f34a;color:#171916;border:0;padding:10px 13px;font-weight:800;cursor:pointer}
+.privacy-actions button+button{background:transparent;color:#eeeae0;border:1px solid #eeeae0}
+.privacy-dialog{position:fixed;inset:0;z-index:110;background:#0009;display:grid;place-items:center;padding:20px}
+.privacy-dialog-card{position:relative;background:#eeeae0;color:#171916;width:min(520px,100%);padding:30px;box-shadow:0 20px 70px #0006}
+.privacy-dialog-card h2{font-size:34px;letter-spacing:-.06em;margin:14px 0}
+.privacy-dialog-card p{font-size:13px;line-height:1.6;color:#55564e}
+.dialog-close{position:absolute;right:15px;top:10px;background:none;border:0;font-size:28px;cursor:pointer}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid #17191633;padding:14px 0}
+.setting-row small{display:block;max-width:330px;color:#666;font-size:11px;line-height:1.5;margin-top:4px}
+.setting-row input{width:18px;height:18px}
+.settings-note{padding:10px;background:#e2ddcf}
+@media(max-width:760px){.policy-hub{grid-template-columns:1fr;gap:35px;padding:70px 7vw}.policy-intro{position:static}.privacy-banner{left:10px;right:10px;bottom:10px;display:block}.privacy-actions{margin-top:12px}.footer-policies{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* V6 — restrained motion: editorial entrances, responsive hover feedback, no motion overload */
+html{scroll-behavior:smooth}
+body.motion-ready .reveal{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+body.motion-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
+body.motion-ready .reveal[data-reveal="left"]{transform:translateX(-28px)}
+body.motion-ready .reveal[data-reveal="left"].is-visible{transform:translateX(0)}
+body.motion-ready .reveal[data-reveal="right"]{transform:translateX(28px)}
+body.motion-ready .reveal[data-reveal="right"].is-visible{transform:translateX(0)}
+.hero-copy>*{animation:boro-enter .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy>*:nth-child(1){animation-delay:.08s}
+.hero-copy>*:nth-child(2){animation-delay:.18s}
+.hero-copy>*:nth-child(3){animation-delay:.3s}
+.hero-copy>*:nth-child(4){animation-delay:.42s}
+.hero-art{animation:boro-art-enter 1s cubic-bezier(.2,.7,.2,1) .25s both}
+@keyframes boro-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes boro-art-enter{from{opacity:0;transform:translateY(24px) rotate(1.5deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+@keyframes boro-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.btn,.nav a,.app-card,.project-tile,.project-feature,.services li,.policy-list summary,.footer-policies a,.footer-policies button{transition:transform .25s ease,background-color .25s ease,color .25s ease,box-shadow .25s ease,opacity .25s ease}
+.btn:hover{transform:translateY(-3px)}
+.app-card:hover,.project-tile:hover{transform:translateY(-5px)}
+.project-feature:hover{box-shadow:0 16px 38px #0002}
+.app-visual .mini-interface{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.app-card:hover .mini-interface{transform:rotate(-3deg) translateY(-5px)}
+.desktop-window,.web-panels,.web-stack,.timeline-art{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.desktop-visual:hover .desktop-window{transform:rotate(1deg) translateY(-4px)}
+.web-visual:hover .web-panels{transform:rotate(-2deg) translateY(-4px)}
+.project-tile.one:hover .web-stack{transform:rotate(4deg) translateY(-5px)}
+.project-tile.two:hover .timeline-art{transform:rotate(-2deg) translateY(-5px)}
+.policy-list summary:hover{padding-left:6px}
+.nav a{position:relative}
+.nav a:not(.nav-cta):after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:currentColor;transition:right .25s ease}
+.nav a:not(.nav-cta):hover:after{right:0}
+.privacy-banner,.privacy-dialog-card{animation:privacy-arrive .35s ease both}
+@keyframes privacy-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ body.motion-ready .reveal,body.motion-ready .reveal[data-reveal="left"],body.motion-ready .reveal[data-reveal="right"]{opacity:1;transform:none}
+}
+
+
+/* V7 — BORO identity system */
+:root{
+  --boro-paper:#eeeae0;
+  --boro-ink:#171916;
+  --boro-acid:#c7f34a;
+  --boro-orange:#ff7438;
+  --boro-navy:#111d35;
+  --boro-forest:#183d32;
+}
+.brand-lockup{display:inline-flex;align-items:center;gap:9px;line-height:1}
+.brand-monogram{position:relative;display:grid;place-items:center;width:34px;height:34px;background:var(--boro-ink);color:var(--boro-paper);font:900 23px/1 Arial,sans-serif;letter-spacing:-.1em;overflow:hidden}
+.brand-monogram>span{position:absolute;width:7px;height:7px;background:var(--boro-acid);right:4px;bottom:4px}
+.brand-wordmark{display:flex;flex-direction:column;font:900 21px/.88 Arial,sans-serif;letter-spacing:-.085em}
+.brand-wordmark .brand-dot{color:#7c9d14}
+.brand-wordmark small{font:700 6px/1.5 ui-monospace,monospace;letter-spacing:.14em;margin-top:5px;opacity:.65}
+.footer .brand-monogram{background:var(--boro-paper);color:var(--boro-ink)}
+.footer .brand-monogram>span{background:var(--boro-acid)}
+/* The slash-mark is BORO's repeatable graphic signature: a cropped, offset frame. */
+.brand-frame{position:relative}
+.brand-frame:before{content:"";position:absolute;top:-9px;left:-9px;width:34px;height:34px;border-top:2px solid var(--boro-acid);border-left:2px solid var(--boro-acid);pointer-events:none}
+.hero-art{position:relative}
+.hero-art:after{content:"";position:absolute;right:-9px;top:42px;width:38px;height:38px;border-top:2px solid var(--boro-orange);border-right:2px solid var(--boro-orange);pointer-events:none}
+.section-head .kicker:before{content:"";display:inline-block;width:15px;height:2px;background:currentColor;vertical-align:middle;margin-right:9px}
+.project-screen,.workbench-screen,.app-art{position:relative}
+.project-screen:after{content:"";position:absolute;right:-7px;bottom:-7px;width:22px;height:22px;border-right:2px solid var(--boro-acid);border-bottom:2px solid var(--boro-acid);pointer-events:none}
+.brand-monogram{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.brand-lockup:hover .brand-monogram{transform:rotate(-7deg)}
+.brand-lockup:hover .brand-monogram>span{transform:scale(1.35)}
+.brand-monogram>span{transition:transform .35s ease}
+@media(max-width:600px){.brand-monogram{width:30px;height:30px;font-size:20px}.brand-wordmark{font-size:18px}}
+
+
+.scroll-progress{position:fixed;z-index:30;left:0;right:0;top:0;height:3px;background:transparent;pointer-events:none}
+.scroll-progress span{display:block;width:0;height:100%;background:var(--boro-acid);transform-origin:left}
+.nav a[aria-current="location"]{opacity:1}
+.nav a[aria-current="location"]:not(.nav-cta):after{right:0}
+.about-signature{display:grid;place-items:center;position:absolute;right:26px;bottom:25px;width:55px;height:55px;background:#e7dcc4;color:#183d32;font:900 34px/1 Arial;letter-spacing:-.1em}
+.about-signature span{position:absolute;width:10px;height:10px;background:#c7f34a;right:7px;bottom:7px}
+@media(max-width:760px){.about-signature{width:43px;height:43px;font-size:27px;right:16px;bottom:16px}}
+
+
+/* V8 — LIQUID GLASS: translucent layers, blur + saturation, specular edges, ambient light, pointer-tracked sheen */
+:root{
+  --g-blur:blur(22px) saturate(185%);
+  --g-light:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.22));
+  --g-dark:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.05));
+  --g-edge:1px solid rgba(255,255,255,.55);
+  --g-edge-dark:1px solid rgba(255,255,255,.28);
+  --g-spec:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -1.5px 0 rgba(255,255,255,.12),inset 1.5px 0 0 rgba(255,255,255,.25),inset -1.5px 0 0 rgba(255,255,255,.08);
+  --g-shadow:0 18px 40px rgba(17,29,53,.18),0 2px 6px rgba(17,29,53,.08);
+  --g-shadow-dark:0 20px 44px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.2);
+  --r:26px;
+}
+
+/* Ambient light: glass needs something colourful behind it to bend */
+body{
+  background:
+    radial-gradient(620px 520px at 8% 6%,rgba(199,243,74,.55),transparent 62%),
+    radial-gradient(700px 560px at 95% 18%,rgba(33,216,232,.38),transparent 60%),
+    radial-gradient(640px 520px at 70% 92%,rgba(255,116,56,.34),transparent 62%),
+    radial-gradient(560px 480px at 5% 78%,rgba(154,108,255,.30),transparent 62%),
+    var(--paper);
+  background-attachment:fixed;
+}
+.apps{background-image:radial-gradient(520px 420px at 12% 18%,rgba(255,116,56,.55),transparent 65%),radial-gradient(560px 460px at 88% 30%,rgba(33,216,232,.40),transparent 65%),radial-gradient(520px 420px at 55% 100%,rgba(154,108,255,.40),transparent 65%)}
+.projects{background-image:radial-gradient(560px 460px at 85% 12%,rgba(33,216,232,.40),transparent 65%),radial-gradient(520px 440px at 8% 85%,rgba(255,116,56,.34),transparent 65%),radial-gradient(540px 440px at 50% 50%,rgba(199,243,74,.30),transparent 65%),radial-gradient(#403b3012 .7px,transparent .7px);background-size:auto,auto,auto,5px 5px}
+.services{background-image:radial-gradient(560px 460px at 10% 20%,rgba(255,255,255,.55),transparent 65%),radial-gradient(520px 460px at 90% 85%,rgba(154,108,255,.40),transparent 65%),radial-gradient(500px 420px at 60% 10%,rgba(33,216,232,.35),transparent 65%)}
+.about{background-image:radial-gradient(520px 440px at 85% 15%,rgba(199,243,74,.45),transparent 65%),radial-gradient(520px 440px at 10% 95%,rgba(33,216,232,.30),transparent 65%)}
+.contact{background-image:radial-gradient(560px 460px at 90% 10%,rgba(199,243,74,.32),transparent 65%),radial-gradient(520px 460px at 5% 90%,rgba(154,108,255,.34),transparent 65%),radial-gradient(480px 400px at 50% 60%,rgba(255,116,56,.20),transparent 65%)}
+.policy-hub{background-color:#eeeae0;background-image:radial-gradient(560px 460px at 90% 12%,rgba(255,116,56,.34),transparent 65%),radial-gradient(520px 460px at 10% 88%,rgba(33,216,232,.34),transparent 65%),radial-gradient(520px 420px at 55% 45%,rgba(199,243,74,.38),transparent 65%)}
+
+/* Shared glass surfaces */
+.topbar,.nav-cta,.btn,.boro-workbench,.app-card,.project-feature,.project-tile,.service,.about-note,.policy-list details,.contact-form input,.contact-form textarea,.contact-form select,.privacy-banner,.privacy-dialog-card,.ticker{
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+}
+.app-card,.project-feature,.project-tile,.boro-workbench,.service,.about-note,.policy-list details,.privacy-dialog-card{position:relative;border-radius:var(--r)}
+/* Pointer-tracked specular sheen */
+.app-card:before,.project-feature:before,.project-tile:before,.boro-workbench:before,.service:before,.about-note:before,.policy-list details:before,.topbar:before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:radial-gradient(380px circle at var(--mx,25%) var(--my,0%),rgba(255,255,255,.34),transparent 55%),linear-gradient(160deg,rgba(255,255,255,.22),transparent 38%);
+  opacity:.9;transition:opacity .3s ease;
+}
+.app-card>*,.project-feature>*,.project-tile>*,.boro-workbench>*,.service>*,.about-note>*,.policy-list details>*,.topbar>*{position:relative;z-index:1}
+.project-tile .web-stack,.project-tile .timeline-art{position:absolute}
+
+/* Header: floating glass pill */
+.topbar{position:sticky;top:12px;margin:12px 3vw 0;height:62px;padding:0 22px;border:var(--g-edge);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.58),rgba(255,255,255,.26));box-shadow:var(--g-spec),var(--g-shadow);z-index:50}
+.nav-cta{background:rgba(23,25,22,.82);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(17,29,53,.25)}
+.nav-cta:hover{background:var(--ink)}
+
+/* Buttons */
+.btn{border-radius:999px;border:var(--g-edge);box-shadow:var(--g-spec),0 8px 20px rgba(17,29,53,.14)}
+.btn.primary{background:linear-gradient(135deg,rgba(23,25,22,.9),rgba(23,25,22,.7));border-color:rgba(255,255,255,.25)}
+.btn.primary:hover{background:linear-gradient(135deg,rgba(199,243,74,.95),rgba(199,243,74,.7));color:var(--ink);border-color:rgba(255,255,255,.7)}
+.btn.secondary{background:var(--g-light);color:inherit}
+.btn.secondary:hover{background:rgba(23,25,22,.88);color:var(--paper)}
+
+/* Hero workbench */
+.hero{padding-top:60px}
+.boro-workbench{background:var(--g-light);border:var(--g-edge);box-shadow:var(--g-spec),0 30px 60px rgba(17,29,53,.22)}
+.workbench-screen{border:1px solid rgba(255,255,255,.35);border-radius:18px;overflow:hidden;background:linear-gradient(145deg,rgba(17,29,53,.88),rgba(41,74,120,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.screen-bar{background:rgba(255,255,255,.55)}
+.workbench-edit{background:rgba(255,255,255,.5);border:var(--g-edge);border-radius:16px;box-shadow:var(--g-spec)}
+.edit-track i{border-radius:4px}
+.hero-art:after{display:none}
+.hero h1 .marked:after{border-radius:8px;opacity:.85}
+
+/* Ticker */
+.ticker{background:rgba(23,25,22,.72);border-block:1px solid rgba(255,255,255,.15)}
+
+/* Apps */
+.app-card{background:var(--g-dark);border:var(--g-edge-dark);box-shadow:var(--g-spec),var(--g-shadow-dark)}
+.app-card:hover{border-color:rgba(255,255,255,.55)}
+.app-art{border-radius:18px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.desktop-visual,.web-visual,.app-card:nth-child(2) .app-art,.app-card:nth-child(3) .app-art{background:rgba(255,255,255,.10)}
+.app-visual:before{display:none}
+.mini-interface{border-radius:18px;background:rgba(240,236,226,.88)}
+.desktop-window{border-radius:12px;overflow:hidden;background:rgba(241,238,230,.9)}
+.web-panels i{border-radius:8px}
+.app-meta{border-top-color:rgba(255,255,255,.25)}
+
+/* Projects */
+.project-feature{background:linear-gradient(135deg,rgba(87,29,43,.62),rgba(87,29,43,.34));border:var(--g-edge-dark);box-shadow:var(--g-spec),var(--g-shadow-dark)}
+.project-screen{border-radius:18px;overflow:hidden;background:rgba(17,29,53,.72);border:var(--g-edge-dark);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 18px 36px rgba(0,0,0,.3)}
+.project-screen:after{display:none}
+.project-screen-top{background:rgba(231,220,196,.85)}
+.project-tile.one{background:linear-gradient(135deg,rgba(24,61,50,.66),rgba(24,61,50,.34));border:var(--g-edge-dark);box-shadow:var(--g-spec),var(--g-shadow-dark)}
+.project-tile.two{background:var(--g-light);border:var(--g-edge);box-shadow:var(--g-spec),var(--g-shadow)}
+.web-stack i,.timeline-art i{border-radius:8px}
+.web-stack i{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4)}
+
+/* Services */
+.service-list{border-top:0;display:grid;gap:12px}
+.service{padding:22px 26px;border:var(--g-edge);border-bottom:var(--g-edge);background:var(--g-light);box-shadow:var(--g-spec),var(--g-shadow);transition:transform .3s ease,box-shadow .3s ease}
+.service:hover{transform:translateY(-3px)}
+.service-arrow{background:rgba(255,255,255,.45);border:var(--g-edge);box-shadow:var(--g-spec)}
+.service:hover .service-arrow{background:rgba(33,216,232,.8)}
+.services:after{display:none}
+
+/* About */
+.about-note{background:var(--g-dark);border:var(--g-edge-dark);box-shadow:var(--g-spec),var(--g-shadow-dark)}
+.about-signature{border-radius:14px;background:rgba(231,220,196,.9);z-index:2}
+
+/* Contact */
+.contact-form input,.contact-form textarea,.contact-form select{background:rgba(255,255,255,.08);border:var(--g-edge-dark);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{background:rgba(255,255,255,.14);border-color:var(--acid);box-shadow:0 0 0 3px rgba(199,243,74,.25),inset 0 1px 0 rgba(255,255,255,.3)}
+.contact-form select option{color:#171916}
+.contact-form button{border-radius:999px;background:linear-gradient(135deg,rgba(199,243,74,.98),rgba(199,243,74,.72));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),0 10px 24px rgba(199,243,74,.25);transition:transform .25s ease}
+.contact-form button:hover{transform:translateY(-3px)}
+
+/* Policies */
+.policy-list details,.policy-list details:last-of-type{background:var(--g-light);border:var(--g-edge);box-shadow:var(--g-spec),var(--g-shadow);padding:20px 24px;margin-bottom:12px}
+.policy-list summary:hover{padding-left:0}
+
+/* Privacy banner + dialog */
+.privacy-banner{border-radius:24px;background:linear-gradient(135deg,rgba(23,25,22,.78),rgba(23,25,22,.55));border:var(--g-edge-dark);box-shadow:var(--g-spec),var(--g-shadow-dark)}
+.privacy-actions button,.privacy-dialog-card>button:last-child{border-radius:999px}
+.privacy-dialog{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.privacy-dialog-card{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.48));border:var(--g-edge);box-shadow:var(--g-spec),0 30px 80px rgba(0,0,0,.4)}
+.settings-note{border-radius:14px;background:rgba(255,255,255,.5)}
+
+/* Footer */
+.footer{background:rgba(17,17,17,.92)}
+
+@media(max-width:850px){
+  .topbar{margin:10px 3vw 0;top:10px;padding:0 18px}
+  .nav{top:calc(100% + 10px);border-radius:24px;border:var(--g-edge);background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.6));-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-spec),var(--g-shadow)}
+}
+@media(max-width:540px){.topbar{height:56px}.nav{top:calc(100% + 8px)}.service{padding:18px 18px}}
+
+/* Fallbacks */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .topbar,.boro-workbench,.service,.policy-list details,.privacy-dialog-card{background:rgba(246,243,235,.96)}
+  .app-card,.about-note,.project-feature,.project-tile.one{background:rgba(32,52,82,.95)}
+}
+@media(prefers-reduced-transparency:reduce){
+  *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .topbar,.boro-workbench,.service,.policy-list details,.privacy-dialog-card,.project-tile.two{background:#f4f1e8!important}
+  .app-card,.about-note,.project-feature,.project-tile.one,.privacy-banner{background:#203452!important}
+}
+
+
+/* V9 — app status */
+.app-note{font-size:11px!important;line-height:1.5;opacity:.8;margin:-8px 0 16px!important}
+.status{display:inline-flex;align-items:center;gap:7px;font-weight:800}
+.status:before{content:"";width:8px;height:8px;border-radius:50%;background:#8a8d88}
+.status.live:before{background:var(--acid);box-shadow:0 0 10px var(--acid)}
+.status.soon:before{background:var(--orange)}
+[hidden]{display:none!important}
+.contact-direct{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.contact-direct .btn{color:inherit}
+.with-icon{display:flex;align-items:center;gap:12px}
+.app-icon{border-radius:22%;display:block;box-shadow:0 4px 12px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.3)}
+.app-icon.sm{width:22px;height:22px}
+.dl-links{display:flex;gap:14px}
+.text-link.alt{color:inherit;opacity:.8}
+.text-link:hover{text-decoration:underline}
+.more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,420px));gap:16px}
+.more-card{position:relative;padding:28px;border-radius:var(--r);background:var(--g-light);border:var(--g-edge);box-shadow:var(--g-spec),var(--g-shadow);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);display:flex;flex-direction:column;min-height:240px}
+.more-card h3{font-size:34px;letter-spacing:-.06em;margin:14px 0 10px}
+.more-card p{font-size:14px;line-height:1.6;opacity:.8;margin:0 0 20px}
+.more-card .app-meta{border-top-color:rgba(23,25,22,.2);color:inherit}
+.more-card .text-link{color:#b54a14}
+.about-note{padding-top:34px}
+.about-signature{top:22px;bottom:auto;right:22px}
+.about-note>small:first-child{display:block;max-width:calc(100% - 80px)}
+@media(max-width:760px){.about-signature{top:16px;right:16px}.about-note>small:first-child{max-width:calc(100% - 64px)}}
+</style>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="topbar">
+  <a class="logo" href="#home" aria-label="Boro HQ home">BORO<span>.</span>HQ</a>
+  <nav class="nav" id="nav">
+    <a href="#apps">Applications</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#more">More</a><a href="#about">About</a><a class="nav-cta" href="#contact">Hire me ↗</a>
+  </nav>
+  <button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</header>
+
+<main id="main-content">
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">Websites &amp; software · Ghana</div>
+    <h1>I build<br><em>websites</em><br>that <span class="marked">work.</span></h1>
+    <p class="hero-lede">Websites are my main work, with software and graphics alongside. StudyDesk is live for Windows, and this site is built from scratch. Take a look, or hire me to build yours.</p>
+    <div class="actions"><a class="btn primary" href="#projects">See the work <span>↗</span></a><a class="btn secondary" href="#contact">Hire me</a></div>
+  </div>
+  
+<div class="hero-art boro-workbench" aria-label="Illustrative BORO digital workspace">
+  <div class="workbench-topline"><span>BORO HQ / WORKSPACE</span><span>SELECTED WORK</span></div>
+  <div class="workbench-screen">
+    <div class="screen-bar"><span class="screen-dot"></span><span class="screen-dot"></span><span class="screen-dot"></span><span class="screen-url">borohq / selected-work</span></div>
+    <div class="screen-layout">
+      <div class="screen-sidebar"><b>B.</b><i></i><i></i><i></i><i></i></div>
+      <div class="screen-main">
+        <div class="screen-kicker">DIGITAL HEADQUARTERS</div>
+        <div class="screen-heading">Websites that<br>get used.</div>
+        <div class="screen-rule"></div>
+        <div class="screen-panels"><span>APPLICATIONS</span><span>PROJECTS</span><span>CREATIVE</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="workbench-caption"><span>01 — PRODUCT & WEB</span><span>02 — CREATIVE PRODUCTION</span></div>
+  <div class="workbench-edit"><div class="edit-head"><b>EDIT / TIMELINE</b><span>ILLUSTRATION</span></div><div class="edit-track"><i></i><i></i><i></i><i></i><i></i></div><div class="edit-track second"><i></i><i></i><i></i></div></div>
+</div>
+</section>
+
+<div class="ticker"><span>SOFTWARE • DIGITAL EXPERIENCES • CREATIVE WORK • BUILT WITH PURPOSE • SOFTWARE • DIGITAL EXPERIENCES • CREATIVE WORK • BUILT WITH PURPOSE • </span><span>SOFTWARE • DIGITAL EXPERIENCES • CREATIVE WORK • BUILT WITH PURPOSE • </span></div>
+
+<section class="section apps" id="apps">
+  <div class="section-head"><div><div class="kicker">01 / The application shelf</div><h2>Useful things.<br>Made to be used.</h2></div><p class="section-intro">StudyDesk is out now for Windows. The mobile version and more tools are on the way.</p></div>
+  <div class="app-grid">
+    <article class="app-card"><div class="app-art app-visual desktop-visual"><div class="desktop-window"><div class="window-bar">STUDYDESK / WINDOWS</div><div class="window-body"><i></i><i></i><i></i><b>TIMETABLE · TASKS · NOTES</b></div></div><div class="visual-index">01</div></div><div class="kicker">Windows / Desktop</div><h3 class="with-icon"><img class="app-icon" src="data:image/png;base64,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" alt="" width="40" height="40">StudyDesk for Windows</h3><p>An offline student dashboard: timetable, tasks, Pomodoro timer, attendance tracking and course notes. Built by a GCTU student, for students.</p><p class="app-note">Version 1.0.0. Installer adds shortcuts; Portable runs without installing. If Windows shows a SmartScreen warning, click <strong>More info</strong>, then <strong>Run anyway</strong>.</p><div class="app-meta"><span class="status live">Available now</span><span class="dl-links"><a class="text-link" href="https://github.com/itzboro/StudyDesk/releases/download/v1.0.0/StudyDesk-Setup-1.0.0.exe" rel="noopener">Installer ↓</a><a class="text-link alt" href="https://github.com/itzboro/StudyDesk/releases/download/v1.0.0/StudyDesk-Portable-1.0.0.exe" rel="noopener">Portable ↓</a></span></div></article>
+    <article class="app-card"><div class="app-art app-visual mobile-visual"><div class="mini-interface"><b>B.</b><i></i><i></i><span>STUDYDESK / MOBILE</span></div><div class="visual-index">02</div></div><div class="kicker">Android / Mobile</div><h3>StudyDesk Mobile</h3><p>The same dashboard on your phone. Not released yet. It is being built after the Windows version.</p><div class="app-meta"><span class="status soon">In development</span><span>Coming soon</span></div></article>
+    <article class="app-card"><div class="app-art app-visual web-visual"><div class="web-panels"><i></i><i></i><i></i></div><div class="web-label">MORE<br>TOOLS</div><div class="visual-index">03</div></div><div class="kicker">Web / Other</div><h3>More software</h3><p>More tools and experiments are planned. They will be listed here when they are ready to use.</p><div class="app-meta"><span class="status soon">Planned</span><span>Coming soon</span></div></article>
+  </div>
+</section>
+
+<section class="section projects" id="projects">
+  <div class="section-head"><div><div class="kicker">02 / Selected work</div><h2>Made across<br>different mediums.</h2></div><p class="section-intro">A record of what I have built so far, from finished software to work in progress.</p></div>
+  <div class="project-layout">
+    <article class="project-feature"><div class="kicker">Featured / Live · Windows</div><div class="project-screen" aria-label="Illustration of the StudyDesk interface"><div class="project-screen-top"><span>STUDYDESK / WINDOWS</span><span>AVAILABLE NOW</span></div><div class="project-screen-body"><div class="project-screen-side"><img class="app-icon sm" src="data:image/png;base64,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" alt="" width="22" height="22"><i></i><i></i><i></i></div><div class="project-screen-content"><span>TIMETABLE / TASKS / NOTES</span><strong>Plan the week.<br>Beat <em>the deadline.</em></strong><div class="screen-blocks"><i></i><i></i><i></i></div></div></div></div><div style="display:flex;justify-content:space-between;align-items:end"><span class="kicker">StudyDesk · offline student dashboard</span><a href="#apps" style="font-size:28px" aria-label="Go to StudyDesk download">↗</a></div></article>
+    <div class="project-side">
+      <article class="project-tile one"><div class="kicker">Web / Built from scratch</div><div class="web-stack"><i></i><i></i><i></i></div><h3>This website,<br>in one file.</h3><span>No templates, no site builder</span></article>
+      <article class="project-tile two"><div class="kicker">Software / In development</div><div class="timeline-art"><i></i><i></i><i></i><i></i><i></i></div><h3>StudyDesk<br>for mobile.</h3><span>Coming after the Windows release</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="section-head"><div><div class="kicker">03 / Work with Boro</div><h2>Bring the brief.<br>Let's make it real.</h2></div><p class="section-intro">Websites, tools and graphics built properly, with clear communication from first message to delivery.</p></div>
+  <div class="service-list">
+    <a class="service" href="#contact"><span class="service-no">01</span><div><h3>Website development</h3><p>Business websites, portfolios and custom web experiences.</p></div><span class="service-arrow">↗</span></a>
+    <a class="service" href="#contact"><span class="service-no">02</span><div><h3>Software &amp; digital tools</h3><p>Useful applications, prototypes and tailored tools, like StudyDesk.</p></div><span class="service-arrow">↗</span></a>
+    <a class="service" href="#contact"><span class="service-no">03</span><div><h3>Flyers &amp; graphic design</h3><p>Flyers, posters, social media graphics and image editing.</p></div><span class="service-arrow">↗</span></a>
+    <a class="service" href="#contact"><span class="service-no">04</span><div><h3>Video editing</h3><p>Promotional content, social video and polished edits. Limited availability.</p></div><span class="service-arrow">↗</span></a>
+  </div>
+</section>
+
+<section class="section more" id="more">
+  <div class="section-head"><div><div class="kicker">04 / More from Boro</div><h2>Check out other<br>stuff from Boro.</h2></div><p class="section-intro">Things I make outside of client work.</p></div>
+  <div class="more-grid">
+    <article class="more-card"><div class="kicker">Writing / Web serial</div><h3>Hero For Hire</h3><p>A web serial by BoroScribe. Volume 1 is complete at 20 chapters, and Volume 2 is planned.</p><div class="app-meta"><span class="status live">Volume 1 complete</span><a class="text-link" id="hfh-link" target="_blank" rel="noopener" hidden>Read it ↗</a></div></article>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div><div class="kicker">05 / The thinking behind it</div><h2>Small beginnings.<br><em>Long horizon.</em></h2><p class="about-copy">I am Boro, an IT student in Ghana who builds websites and software. I start with what I can ship today, StudyDesk first, and I keep building from there.</p><a class="btn secondary" style="border-color:var(--beige);color:var(--beige)" href="#contact">Start a conversation ↗</a></div>
+  <div class="about-note"><small>Working principle / 001</small><strong>Build things people can actually use.</strong><small>Technology · Craft · Curiosity</small><span class="about-signature" aria-hidden="true">B<span></span></span></div>
+</section>
+
+<section class="section contact" id="contact">
+  <div><div class="kicker">06 / Get in touch</div><h2>Have a good<br>one in mind?</h2><p>Tell me what you are building or the problem you are trying to solve. I reply by email or WhatsApp.</p><div class="contact-direct"><a class="btn primary" href="mailto:xtremeburo@gmail.com">xtremeburo@gmail.com ↗</a><a class="btn secondary" id="wa-link" target="_blank" rel="noopener" hidden>WhatsApp ↗</a></div><p><strong>Project enquiries · Collaborations · Freelance work</strong></p></div>
+  <form class="contact-form" id="contactForm">
+    <label class="sr-only" for="contact-name">Your name</label><input id="contact-name" name="name" autocomplete="name" placeholder="Your name" required>
+    <label class="sr-only" for="contact-email">Email address</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+    <label class="sr-only" for="contact-type">What do you need?</label><select id="contact-type" name="type"><option value="">What do you need?</option><option>Website development</option><option>Flyers &amp; graphics</option><option>Video editing (limited availability)</option><option>Application development</option><option>Partnership / Other</option></select>
+    <label class="sr-only" for="contact-message">A little about your project</label><textarea id="contact-message" name="message" placeholder="A little about your project..." required></textarea>
+    <label class="form-consent"><input type="checkbox" name="privacy_ack" required> <span>I have read the <a href="#privacy-policy">privacy notice</a> and understand this opens my email app with my message ready to send.</span></label>
+    <button type="submit">Send by email ↗</button>
+  </form>
+</section>
+
+<section class="policy-hub" id="policies" aria-labelledby="policy-heading">
+  <div class="policy-intro">
+    <div class="kicker">07 / Privacy &amp; access</div>
+    <h2 id="policy-heading">Clear by<br><em>design.</em></h2>
+    <p>Short, plain notes on how this site handles information and what to expect when using it.</p>
+  </div>
+  <div class="policy-list">
+    <details id="privacy-policy" open>
+      <summary>Privacy notice <span>01 ↗</span></summary>
+      <div class="policy-copy">
+        <p><strong>Who runs this site?</strong> Boro, an independent freelancer based in Ghana. Contact: <a href="mailto:xtremeburo@gmail.com">xtremeburo@gmail.com</a>.</p>
+        <p><strong>What is collected?</strong> The site has no accounts and does not store your information. The enquiry form opens your email app with your message ready. Nothing is sent until you press send there. If you message on WhatsApp, WhatsApp's own terms and privacy policy apply.</p>
+        <p><strong>How is it used?</strong> Details you send are used only to reply to you and discuss the work you asked about. I do not sell or share them. Your email provider and WhatsApp handle messages as part of delivering them.</p>
+        <p><strong>How long are they kept?</strong> Only as long as needed to deal with your enquiry, or as the law requires.</p>
+        <p><strong>Your rights.</strong> Ghana's Data Protection Act, 2012 (Act 843) lets you ask to access, correct or delete information held about you. Email me and I will respond. You can also contact the Data Protection Commission.</p>
+      </div>
+    </details>
+    <details id="terms-conditions">
+      <summary>Terms of use <span>02 ↗</span></summary>
+      <div class="policy-copy">
+        <p>This website introduces BORO HQ and its software, projects and services. Please use it lawfully and respect intellectual property. Content is for general information and does not create a client contract.</p>
+        <p>Paid work is agreed in writing before it starts, including scope, price, timeline and revisions.</p>
+        <p>Software such as StudyDesk is provided as is, without warranty. Download it only from this site.</p>
+        <p>These terms are governed by the laws of Ghana.</p>
+      </div>
+    </details>
+    <details id="cookie-policy">
+      <summary>Cookies & similar technologies <span>03 ↗</span></summary>
+      <div class="policy-copy">
+        <p>This site does not use cookies, analytics or advertising trackers, and loads no third-party scripts.</p>
+      </div>
+    </details>
+    <details id="accessibility-statement">
+      <summary>Accessibility <span>04 ↗</span></summary>
+      <div class="policy-copy">
+        <p>The site aims to work with keyboards, screen readers and different screen sizes. It includes a skip link, labelled form fields, visible keyboard focus and reduced-motion support. If something is hard to use, email <a href="mailto:xtremeburo@gmail.com">xtremeburo@gmail.com</a> and I will fix it.</p>
+      </div>
+    </details>
+    <div class="policy-meta">
+      <a href="https://dpc.gov.gh/about/for-organisations/" target="_blank" rel="noopener noreferrer">Data Protection Commission, Ghana ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer"><a class="logo brand-lockup" href="#home" aria-label="BORO HQ home"><span class="brand-monogram" aria-hidden="true">B<span></span></span><span class="brand-wordmark">BORO<span class="brand-dot">.</span>HQ<small>TECHNOLOGY / CREATIVE</small></span></a><span>Independent by nature. Built with purpose.</span><nav class="footer-policies" aria-label="Policies"><a href="#privacy-policy">Privacy</a><a href="#terms-conditions">Terms</a><a href="#cookie-policy">Cookies</a><a href="#accessibility-statement">Accessibility</a><a href="mailto:xtremeburo@gmail.com">Email</a></nav><span>© <span id="year"></span> BORO HQ</span></footer>
+<script>
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open);menu.textContent=open?'✕':'☰'});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+document.getElementById('year').textContent=new Date().getFullYear();
+const WA_NUMBER='233596567890'; /* WhatsApp number, digits only with country code, e.g. 233XXXXXXXXX */
+const EMAIL='xtremeburo@gmail.com';
+const HFH_URL=''; /* paste the Hero For Hire (Royal Road) link here to show the Read it button */
+if(HFH_URL){const h=document.getElementById('hfh-link');h.href=HFH_URL;h.hidden=false}
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const subject=encodeURIComponent('BORO HQ enquiry: '+(d.get('type')||'General'));const body=encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\nProject: '+(d.get('type')||'-')+'\n\n'+d.get('message'));window.location.href='mailto:'+EMAIL+'?subject='+subject+'&body='+body});
+if(WA_NUMBER){const w=document.getElementById('wa-link');w.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Hi Boro, I found you through your website.');w.hidden=false}
+
+
+
+/* Reveal content as it enters the viewport; gracefully show everything if unsupported. */
+(function(){
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets=document.querySelectorAll(
+    '.section .section-head, .app-card, .project-feature, .project-tile, .services li, .about .about-copy, .contact .contact-copy, .contact form, .policy-intro, .policy-list details, .policy-meta'
+  );
+  if(reduceMotion || !('IntersectionObserver' in window)){
+    targets.forEach(el=>el.classList.add('is-visible'));
+    return;
+  }
+  targets.forEach((el,index)=>{
+    el.classList.add('reveal');
+    if(el.matches('.project-feature,.about .about-copy,.policy-intro')) el.dataset.reveal='left';
+    if(el.matches('.contact form,.policy-meta')) el.dataset.reveal='right';
+    if(el.matches('.app-card,.project-tile,.services li')){
+      el.style.transitionDelay=((index%4)*75)+'ms';
+    }
+  });
+  document.body.classList.add('motion-ready');
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12,rootMargin:'0px 0px -45px 0px'});
+  targets.forEach(el=>observer.observe(el));
+})();
+
+
+/* Brand-level navigation feedback and reading progress. */
+(function(){
+  const bar=document.getElementById('scroll-progress-bar');
+  const updateProgress=()=>{
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const amount=max>0?Math.min(100,(window.scrollY/max)*100):0;
+    bar.style.width=amount+'%';
+  };
+  window.addEventListener('scroll',updateProgress,{passive:true});
+  window.addEventListener('resize',updateProgress);
+  updateProgress();
+
+  const links=[...document.querySelectorAll('.nav a[href^="#"]')].filter(a=>a.getAttribute('href').length>1);
+  const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          links.forEach(link=>{
+            if(link.getAttribute('href')==='#'+entry.target.id) link.setAttribute('aria-current','location');
+            else link.removeAttribute('aria-current');
+          });
+        }
+      });
+    },{rootMargin:'-25% 0px -65% 0px'});
+    sections.forEach(section=>observer.observe(section));
+  }
+})();
+
+</script>
+
+<script>
+/* Liquid glass: sheen follows the pointer */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sel='.app-card,.project-feature,.project-tile,.boro-workbench,.service,.about-note,.policy-list details,.topbar';
+  document.addEventListener('pointermove',e=>{
+    const el=e.target.closest&&e.target.closest(sel);
+    if(!el) return;
+    const r=el.getBoundingClientRect();
+    el.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    el.style.setProperty('--my',(e.clientY-r.top)+'px');
+  },{passive:true});
+})();
+</script>
+
+</body>
+</html>
