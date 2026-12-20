@@ -564,7 +564,8 @@ body{
 .project-feature .kicker,.project-tile.one .kicker{opacity:.9}
 
 /* V16b */
-.topbar>.nav{background:rgba(248,246,239,.98)}
+@media(max-width:850px){.topbar>.nav{background:rgba(248,246,239,.98)}}
+@media(min-width:851px){.topbar>.nav{background:transparent}}
 .about-note>.about-signature{top:auto;bottom:22px;right:22px}
 .footer .logo .brand-monogram{color:#171916}
 
@@ -599,6 +600,30 @@ body{
 .contact-form input,.contact-form textarea,.contact-form select,.contact-form button{max-width:100%;box-sizing:border-box}
 
 @media(max-width:900px){body.motion-ready .reveal[data-reveal="left"],body.motion-ready .reveal[data-reveal="right"]{transform:translateY(26px)}body.motion-ready .reveal[data-reveal="left"].is-visible,body.motion-ready .reveal[data-reveal="right"].is-visible{transform:translateY(0)}}
+
+/* V19 design gallery */
+.design-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:start}
+.design-card{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:10px;border-radius:26px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,.26));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),0 14px 30px rgba(17,29,53,.16);transition:transform .25s ease,box-shadow .25s ease}
+.design-card:hover{transform:translateY(-4px)}
+.design-img{display:block;border-radius:18px;overflow:hidden;background:#d9d5c9}
+.design-img img{display:block;width:100%;height:auto}
+.design-meta{display:block;padding:14px 8px 8px}
+.design-meta .kicker{display:block;margin-bottom:6px}
+.design-meta strong{display:block;font-size:17px;line-height:1.2;margin-bottom:6px;color:#171916}
+.design-meta small{display:block;font-size:14px;line-height:1.5;color:#3d4039}
+.design-cta{margin:34px 0 0}
+.lightbox{border:0;padding:0;background:transparent;max-width:min(94vw,760px);max-height:94vh;width:100%;overflow:visible}
+.lightbox::backdrop{background:rgba(10,12,10,.78)}
+.lb-inner{display:grid;gap:12px;max-height:94vh}
+.lb-inner img{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;border-radius:18px;background:#111}
+.lb-close{justify-self:end;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:#eeeae0;color:#171916;font:800 12px/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.lb-cap{display:grid;gap:4px;color:#eeeae0;padding:0 6px}
+.lb-cap strong{font-size:18px}.lb-cap span{font-size:15px;line-height:1.5;color:#d6d2c6}
+@media(max-width:1100px){.design-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.design-grid{grid-template-columns:minmax(0,1fr);gap:18px}.design-cta .btn{width:100%}}
+@media(prefers-reduced-transparency:reduce){.design-card{background:#f6f3eb;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(forced-colors:active){.design-card{border:2px solid ButtonText}}
+@media(prefers-reduced-motion:reduce){.design-card{transition:none}.design-card:hover{transform:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -615,7 +640,7 @@ body{
 <header class="topbar">
   <a class="logo" href="#home" aria-label="Boro HQ home">BORO<span>.</span>HQ</a>
   <nav class="nav" id="nav">
-    <a href="#apps">Applications</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#more">More</a><a href="#about">About</a><a class="nav-cta" href="#contact">Hire me ↗</a>
+    <a href="#apps">Applications</a><a href="#projects">Projects</a><a href="#designs">Designs</a><a href="#services">Services</a><a href="#more">More</a><a href="#about">About</a><a class="nav-cta" href="#contact">Hire me ↗</a>
   </nav>
   <button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 </header>
@@ -670,6 +695,19 @@ body{
   </div>
 </section>
 
+<section class="section designs" id="designs">
+  <div class="section-head"><div><div class="kicker">Design / Flyers and graphics</div><h2>Flyers that<br>get noticed.</h2></div><p class="section-intro">Sample work in the styles Ghanaian clients ask for most. All names, dates and numbers are made up. Send me your details and I will make yours.</p></div>
+  <div class="design-grid">
+    <button type="button" class="design-card" data-full="img/elder-funeral.webp" data-title="Elder tribute poster" data-note="Red and gold with a large frameless portrait, family blocks and the full programme." aria-label="View larger: Elder tribute poster"><span class="design-img"><img src="img/elder-funeral-thumb.webp" width="532" height="760" loading="lazy" decoding="async" alt="Sample funeral poster: Elder tribute poster"></span><span class="design-meta"><span class="kicker">Funeral poster / Sample</span><strong>Elder tribute poster</strong><small>Red and gold with a large frameless portrait, family blocks and the full programme.</small></span></button>
+    <button type="button" class="design-card" data-full="img/young-funeral.webp" data-title="Young person tribute poster" data-note="Bold red banner, short text and a large name for a quick read." aria-label="View larger: Young person tribute poster"><span class="design-img"><img src="img/young-funeral-thumb.webp" width="560" height="725" loading="lazy" decoding="async" alt="Sample funeral poster: Young person tribute poster"></span><span class="design-meta"><span class="kicker">Funeral poster / Sample</span><strong>Young person tribute poster</strong><small>Bold red banner, short text and a large name for a quick read.</small></span></button>
+    <button type="button" class="design-card" data-full="img/church-revival.webp" data-title="Revival programme flyer" data-note="Speaker, theme, host, dates and venue in one clean square." aria-label="View larger: Revival programme flyer"><span class="design-img"><img src="img/church-revival-thumb.webp" width="560" height="560" loading="lazy" decoding="async" alt="Sample church flyer: Revival programme flyer"></span><span class="design-meta"><span class="kicker">Church flyer / Sample</span><strong>Revival programme flyer</strong><small>Speaker, theme, host, dates and venue in one clean square.</small></span></button>
+    <button type="button" class="design-card" data-full="img/party-festival.webp" data-title="Youth festival flyer" data-note="Loud colour, a chunky title and a clear ticket call to action." aria-label="View larger: Youth festival flyer"><span class="design-img"><img src="img/party-festival-thumb.webp" width="560" height="700" loading="lazy" decoding="async" alt="Sample event flyer: Youth festival flyer"></span><span class="design-meta"><span class="kicker">Event flyer / Sample</span><strong>Youth festival flyer</strong><small>Loud colour, a chunky title and a clear ticket call to action.</small></span></button>
+  </div>
+  <p class="design-cta"><a class="btn primary" href="#contact">Order a flyer <span>↗</span></a></p>
+</section>
+<dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+  <div class="lb-inner"><button type="button" class="lb-close" id="lb-close" aria-label="Close preview">Close ✕</button><img id="lb-img" src="" alt=""><div class="lb-cap"><strong id="lb-title"></strong><span id="lb-note"></span></div></div>
+</dialog>
 <section class="section services" id="services">
   <div class="section-head"><div><div class="kicker">03 / Work with Boro</div><h2>Bring the brief.<br>Let's make it real.</h2></div><p class="section-intro">Websites, tools and graphics built properly, with clear communication from first message to delivery.</p></div>
   <div class="service-list">
@@ -683,7 +721,7 @@ body{
 <section class="section more" id="more">
   <div class="section-head"><div><div class="kicker">04 / More from Boro</div><h2>Check out other<br>stuff from Boro.</h2></div><p class="section-intro">Things I make outside of client work.</p></div>
   <div class="more-grid">
-    <article class="more-card"><div class="kicker">Writing / Web serial</div><h3>Hero For Hire</h3><p>A web serial by BoroScribe. Volume 1 is complete at 20 chapters, and Volume 2 is planned.</p><div class="app-meta"><span class="status live">Volume 1 complete</span><a class="text-link" id="hfh-link" target="_blank" rel="noopener" hidden>Read it ↗</a></div></article>
+    <article class="more-card"><div class="kicker">Writing / Web serial</div><h3>Hero For Hire</h3><p>A web serial by BoroScribe. Volume 1 is written at 20 chapters and heading to Royal Road soon. Volume 2 is planned.</p><div class="app-meta"><span class="status soon">Publishing soon</span><a class="text-link" id="hfh-link" target="_blank" rel="noopener" hidden>Read it ↗</a></div></article>
   </div>
 </section>
 
@@ -895,6 +933,21 @@ if(WA_NUMBER){const w=document.getElementById('wa-link');w.href='https://wa.me/'
     el.style.setProperty('--mx',(e.clientX-r.left)+'px');
     el.style.setProperty('--my',(e.clientY-r.top)+'px');
   },{passive:true});
+})();
+
+(function(){
+  var dlg=document.getElementById('lightbox');if(!dlg)return;
+  var img=document.getElementById('lb-img'),ti=document.getElementById('lb-title'),no=document.getElementById('lb-note'),last=null;
+  document.querySelectorAll('.design-card').forEach(function(b){
+    b.addEventListener('click',function(){
+      last=b;img.src=b.dataset.full;img.alt='Sample design, larger view: '+b.dataset.title;
+      ti.textContent=b.dataset.title;no.textContent=b.dataset.note;
+      if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute('open','')}
+    });
+  });
+  function close(){if(dlg.close){dlg.close()}else{dlg.removeAttribute('open')}if(last)last.focus()}
+  document.getElementById('lb-close').addEventListener('click',close);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
 })();
 </script>
 
