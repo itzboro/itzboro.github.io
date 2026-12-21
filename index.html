@@ -624,6 +624,67 @@ body{
 @media(prefers-reduced-transparency:reduce){.design-card{background:#f6f3eb;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(forced-colors:active){.design-card{border:2px solid ButtonText}}
 @media(prefers-reduced-motion:reduce){.design-card{transition:none}.design-card:hover{transform:none}}
+
+/* V20 small motion */
+.menu{transition:opacity .14s ease,filter .14s ease,transform .14s ease}
+.menu.swap{opacity:0;filter:blur(4px);transform:scale(.7)}
+@keyframes pulse-ok{0%{box-shadow:0 0 0 0 rgba(199,243,74,.65)}70%{box-shadow:0 0 0 14px rgba(199,243,74,0)}100%{box-shadow:0 0 0 0 rgba(199,243,74,0)}}
+@keyframes pop-in{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.contact-form button.pulse{animation:pulse-ok .7s ease-out 1}
+#form-status.pulse{animation:pop-in .35s ease-out 1}
+@media(prefers-reduced-motion:reduce){.menu,.menu.swap{transition:none;filter:none;transform:none;opacity:1}.contact-form button.pulse,#form-status.pulse{animation:none}}
+
+/* V21 projects */
+.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.proj-card{padding:clamp(22px,3vw,34px);border-radius:28px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.28));-webkit-backdrop-filter:blur(20px) saturate(175%);backdrop-filter:blur(20px) saturate(175%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),0 16px 36px rgba(17,29,53,.16);color:#171916;display:flex;flex-direction:column;gap:12px}
+.proj-card h3{font-size:clamp(30px,4vw,46px);line-height:1;letter-spacing:-.04em;margin:2px 0 4px}
+.proj-card p{margin:0;font-size:17px;line-height:1.6;color:#2c2f29;max-width:60ch}
+.proj-card .kicker{margin:0}
+.proj-card .actions{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:10px}
+.proj-built strong,.proj-facts strong{display:block;font:800 11px/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#171916;margin-bottom:2px}
+.proj-feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.proj-shots{display:grid;gap:14px}
+.proj-shots img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(23,25,22,.18);box-shadow:0 12px 26px rgba(17,29,53,.22)}
+.proj-body{display:flex;flex-direction:column;gap:12px;height:100%}
+.proj-facts{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px}
+.proj-facts li{font-size:16px;line-height:1.5;color:#2c2f29}
+@media(max-width:900px){.proj-feature{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.proj-grid{grid-template-columns:minmax(0,1fr)}.proj-card .actions .btn{width:100%}}
+@media(prefers-reduced-transparency:reduce){.proj-card{background:#f6f3eb;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(forced-colors:active){.proj-card{border:2px solid ButtonText}}
+
+
+/* V23 app showcase */
+.proj-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.appshow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:8px}
+.appshow-icon{display:block;width:96px;height:96px;border-radius:24px;margin:0 0 20px;box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.25)}
+.appshow-copy .kicker{margin:0 0 6px}
+.appshow-copy h3{font-size:clamp(46px,7vw,84px);line-height:.95;letter-spacing:-.05em;margin:0 0 10px}
+.appshow-tag{font-size:clamp(20px,2.4vw,26px);line-height:1.3;font-weight:700;margin:0 0 14px;color:#f4f1e8}
+.appshow-desc{font-size:17px;line-height:1.65;margin:0 0 24px;max-width:52ch;color:#d4d4ca}
+.appshow-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.dl-main{display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:0 28px 0 22px;border-radius:999px;text-decoration:none;color:#171916;background:linear-gradient(135deg,rgba(199,243,74,.98),rgba(199,243,74,.74));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),0 14px 32px rgba(199,243,74,.28);transition:transform .25s ease}
+.dl-main:hover{transform:translateY(-3px)}
+.dl-main span{display:grid;line-height:1.1;text-align:left}
+.dl-main small{font:700 11px/1.2 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.dl-main strong{font:900 22px/1.1 Arial,sans-serif;letter-spacing:-.02em}
+.dl-alt{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;white-space:nowrap;border-radius:999px;color:#f4f1e8;text-decoration:none;font:800 12px/1 Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08)}
+.dl-alt:hover{background:rgba(255,255,255,.18)}
+.appshow-visual{position:relative;padding:0 0 clamp(60px,9vw,110px)}
+.appshow-window{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.35);background:#0b1426;box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.appshow-window img{display:block;width:100%;height:auto}
+.appshow-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.14)}
+.appshow-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.45)}
+.appshow-bar span{margin-left:8px;font:700 11px/1 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#d4d4ca}
+.appshow-float{position:absolute;width:62%;right:-2%;bottom:0;transform:rotate(2deg)}
+.appshow-features{list-style:none;margin:clamp(34px,5vw,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.appshow-features li{padding:20px 22px;border-radius:22px;border:1px solid rgba(255,255,255,.3);background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06));display:grid;gap:6px}
+.appshow-features strong{font-size:18px;color:#f4f1e8}
+.appshow-features span{font-size:15px;line-height:1.55;color:#cfcfc4}
+@media(max-width:1000px){.appshow{grid-template-columns:minmax(0,1fr)}.appshow-features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.appshow-features{grid-template-columns:minmax(0,1fr)}.appshow-cta .dl-main,.appshow-cta .dl-alt{width:100%;justify-content:center}.appshow-float{width:70%}}
+@media(prefers-reduced-motion:reduce){.dl-main{transition:none}.dl-main:hover{transform:none}}
+@media(forced-colors:active){.dl-main,.dl-alt,.appshow-features li{border:2px solid ButtonText}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -676,22 +737,68 @@ body{
 <div class="ticker"><span>SOFTWARE • DIGITAL EXPERIENCES • CREATIVE WORK • BUILT WITH PURPOSE • SOFTWARE • DIGITAL EXPERIENCES • CREATIVE WORK • BUILT WITH PURPOSE • </span><span>SOFTWARE • DIGITAL EXPERIENCES • CREATIVE WORK • BUILT WITH PURPOSE • </span></div>
 
 <section class="section apps" id="apps">
-  <div class="section-head"><div><div class="kicker">01 / The application shelf</div><h2>Useful things.<br>Made to be used.</h2></div><p class="section-intro">StudyDesk is out now for Windows. The mobile version and more tools are on the way.</p></div>
-  <div class="app-grid">
-    <article class="app-card"><div class="app-art app-visual desktop-visual"><div class="desktop-window"><div class="window-bar">STUDYDESK / WINDOWS</div><div class="window-body"><i></i><i></i><i></i><b>TIMETABLE · TASKS · NOTES</b></div></div><div class="visual-index">01</div></div><div class="kicker">Windows / Desktop</div><h3 class="with-icon"><img class="app-icon" src="data:image/png;base64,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" alt="" width="40" height="40">StudyDesk for Windows</h3><p>An offline student dashboard: timetable, tasks, Pomodoro timer, attendance tracking and course notes. Built by a GCTU student, for students.</p><p class="app-note" id="release-line">Version <span id="ver">1.0.0</span> | Installer size <span id="size">on GitHub</span>. Portable runs without installing.</p><p class="app-note" id="release-note" role="status" aria-live="polite"></p><p class="app-note">If Windows shows a SmartScreen warning, click <strong>More info</strong>, then <strong>Run anyway</strong>. <a class="text-link alt" href="https://itzboro.github.io/StudyDesk/" rel="noopener">Open web version</a> <a class="text-link alt" href="https://github.com/itzboro/StudyDesk" rel="noopener">Source code</a></p><div class="app-meta"><span class="status live">Available now</span><span class="dl-links"><a class="text-link" id="dl-setup" href="https://github.com/itzboro/StudyDesk/releases/download/v1.0.0/StudyDesk-Setup-1.0.0.exe" rel="noopener">Installer ↓</a><a class="text-link alt" id="dl-portable" href="https://github.com/itzboro/StudyDesk/releases/download/v1.0.0/StudyDesk-Portable-1.0.0.exe" rel="noopener">Portable ↓</a></span></div></article>
-    <article class="app-card"><div class="app-art app-visual mobile-visual"><div class="mini-interface"><b>B.</b><i></i><i></i><span>STUDYDESK / MOBILE</span></div><div class="visual-index">02</div></div><div class="kicker">Android / Mobile</div><h3>StudyDesk Mobile</h3><p>The same dashboard on your phone. Not released yet. It is being built after the Windows version.</p><div class="app-meta"><span class="status soon">In development</span><span>Coming soon</span></div></article>
-    <article class="app-card"><div class="app-art app-visual web-visual"><div class="web-panels"><i></i><i></i><i></i></div><div class="web-label">MORE<br>TOOLS</div><div class="visual-index">03</div></div><div class="kicker">Web / Other</div><h3>More software</h3><p>More tools and experiments are planned. They will be listed here when they are ready to use.</p><div class="app-meta"><span class="status soon">Planned</span><span>Coming soon</span></div></article>
+  <div class="section-head"><div><div class="kicker">01 / The application shelf</div><h2>Useful things.<br>Made to be used.</h2></div><p class="section-intro">My own apps, built to be used every day. More tools are on the way.</p></div>
+  <div class="appshow">
+    <div class="appshow-copy">
+      <img class="appshow-icon" src="img/studydesk-icon.webp" width="96" height="96" alt="StudyDesk app icon">
+      <div class="kicker">Windows app / Web app</div>
+      <h3>StudyDesk</h3>
+      <p class="appshow-tag">Your whole semester, in one place.</p>
+      <p class="appshow-desc">Timetable, tasks, Pomodoro timer, attendance and course notes together in one clean dashboard. It runs offline and keeps your data on your own device. Built by a GCTU student, for students.</p>
+      <div class="appshow-cta">
+        <a class="dl-main" id="dl-setup" href="https://github.com/itzboro/StudyDesk/releases/download/v1.0.0/StudyDesk-Setup-1.0.0.exe" rel="noopener"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span><small>Download for</small><strong>Windows</strong></span></a>
+        <a class="dl-alt" id="dl-portable" href="https://github.com/itzboro/StudyDesk/releases/download/v1.0.0/StudyDesk-Portable-1.0.0.exe" rel="noopener">Portable version</a>
+        <a class="dl-alt" href="https://itzboro.github.io/StudyDesk/" target="_blank" rel="noopener">Open in browser</a>
+      </div>
+      <p class="app-note" id="release-line">Version <span id="ver">1.0.0</span> | Installer size <span id="size">on GitHub</span>. Portable runs without installing.</p>
+      <p class="app-note" id="release-note" role="status" aria-live="polite"></p>
+      <p class="app-note">If Windows shows a SmartScreen warning, click <strong>More info</strong>, then <strong>Run anyway</strong>. On your phone, open the browser version and choose Add to Home Screen. <a class="text-link alt" href="https://github.com/itzboro/StudyDesk" target="_blank" rel="noopener">Source code</a></p>
+    </div>
+    <div class="appshow-visual">
+      <div class="appshow-window">
+        <div class="appshow-bar"><i></i><i></i><i></i><span>StudyDesk</span></div>
+        <img src="img/studydesk-dashboard.webp" width="1000" height="594" loading="lazy" decoding="async" alt="StudyDesk dashboard showing the next lecture, today's classes and progress">
+      </div>
+      <div class="appshow-window appshow-float">
+        <div class="appshow-bar"><i></i><i></i><i></i><span>Timetable</span></div>
+        <img src="img/studydesk-timetable.webp" width="1000" height="594" loading="lazy" decoding="async" alt="StudyDesk weekly timetable with classes by day">
+      </div>
+    </div>
   </div>
+  <ul class="appshow-features">
+    <li><strong>Timetable</strong><span>Every class by day and week, with the next lecture counting down.</span></li>
+    <li><strong>Tasks</strong><span>Assignments and deadlines in one list, so nothing sneaks up on you.</span></li>
+    <li><strong>Pomodoro timer</strong><span>Focused study sessions, with the time you studied tracked.</span></li>
+    <li><strong>Attendance</strong><span>Mark the classes you attended and see where you stand.</span></li>
+    <li><strong>Notes and materials</strong><span>Course notes and files kept next to the course they belong to.</span></li>
+    <li><strong>Backup</strong><span>One tap to back up everything, so your semester is safe.</span></li>
+  </ul>
 </section>
 
 <section class="section projects" id="projects">
-  <div class="section-head"><div><div class="kicker">02 / Selected work</div><h2>Made across<br>different mediums.</h2></div><p class="section-intro">A record of what I have built so far, from finished software to work in progress.</p></div>
-  <div class="project-layout">
-    <article class="project-feature"><div class="kicker">Featured / Live · Windows</div><div class="project-screen" role="group" aria-label="Illustration of the StudyDesk interface"><div class="project-screen-top"><span>STUDYDESK / WINDOWS</span><span>AVAILABLE NOW</span></div><div class="project-screen-body"><div class="project-screen-side"><img class="app-icon sm" src="data:image/png;base64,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" alt="" width="22" height="22"><i></i><i></i><i></i></div><div class="project-screen-content"><span>TIMETABLE / TASKS / NOTES</span><strong>Plan the week.<br>Beat <em>the deadline.</em></strong><div class="screen-blocks"><i></i><i></i><i></i></div></div></div></div><div style="display:flex;justify-content:space-between;align-items:end"><span class="kicker">StudyDesk · offline student dashboard</span><a href="#apps" style="font-size:28px" aria-label="Go to StudyDesk download">↗</a></div></article>
-    <div class="project-side">
-      <article class="project-tile one"><div class="kicker">Web / Built from scratch</div><div class="web-stack"><i></i><i></i><i></i></div><h3>This website,<br>in one file.</h3><span>No templates, no site builder</span></article>
-      <article class="project-tile two"><div class="kicker">Software / In development</div><div class="timeline-art"><i></i><i></i><i></i><i></i><i></i></div><h3>StudyDesk<br>for mobile.</h3><span>Coming after the Windows release</span></article>
-    </div>
+  <div class="section-head"><div><div class="kicker">02 / Selected work</div><h2>Real things,<br>built and live.</h2></div><p class="section-intro">What each project is, what I built, and where you can open it.</p></div>
+  <div class="proj-grid">
+    <article class="proj-card">
+      <div class="kicker">Software / Live</div>
+      <h3>StudyDesk</h3>
+      <p>A student dashboard for timetable, tasks, Pomodoro timer, attendance and notes. It runs offline and keeps your data on your own device.</p>
+      <p class="proj-built"><strong>What I built</strong> The whole app: design, code, the Windows installer and the web version. Made with HTML, CSS and JavaScript, packaged with Electron.</p>
+      <div class="actions"><a class="btn secondary" href="#apps">See the app</a><a class="btn secondary" href="https://github.com/itzboro/StudyDesk" target="_blank" rel="noopener">Source code</a></div>
+    </article>
+    <article class="proj-card">
+      <div class="kicker">Web / Live</div>
+      <h3>This website</h3>
+      <p>BORO HQ is written from scratch as one HTML file and hosted free on GitHub Pages. It works on phones, loads fast, and checks GitHub for the newest StudyDesk release.</p>
+      <p class="proj-built"><strong>What I built</strong> Design, code, accessibility fixes and search setup.</p>
+      <div class="actions"><a class="btn secondary" href="https://github.com/itzboro/itzboro.github.io" target="_blank" rel="noopener">View the code</a></div>
+    </article>
+    <article class="proj-card">
+      <div class="kicker">Design / Samples</div>
+      <h3>Flyers and posters</h3>
+      <p>Funeral posters, church flyers and event flyers in the styles Ghanaian clients ask for. The names and details in the samples are made up.</p>
+      <p class="proj-built"><strong>What I made</strong> Four sample designs, from a formal tribute poster to a loud festival flyer.</p>
+      <div class="actions"><a class="btn secondary" href="#designs">See the designs</a></div>
+    </article>
   </div>
 </section>
 
@@ -793,8 +900,10 @@ body{
 <footer class="footer"><a class="logo brand-lockup" href="#home"><span class="brand-monogram" aria-hidden="true">B<span></span></span><span class="brand-wordmark">BORO<span class="brand-dot">.</span>HQ<small>TECHNOLOGY / CREATIVE</small></span></a><span>Independent by nature. Built with purpose.</span><nav class="footer-policies" aria-label="Policies"><a href="#privacy-policy">Privacy</a><a href="#terms-conditions">Terms</a><a href="#cookie-policy">Cookies</a><a href="#accessibility-statement">Accessibility</a><a href="mailto:xtremeburo@gmail.com">Email</a></nav><span>© 2026 BORO HQ</span></footer>
 <script>
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open);menu.textContent=open?'✕':'☰'});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+const calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setIcon(t){if(calm||menu.textContent===t){menu.textContent=t;return}menu.classList.add('swap');setTimeout(()=>{menu.textContent=t;menu.classList.remove('swap')},140)}
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open);setIcon(open?'✕':'☰')});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');setIcon('☰')}));
 const WA_NUMBER='233596567890'; /* WhatsApp number, digits only with country code, e.g. 233XXXXXXXXX */
 const EMAIL='xtremeburo@gmail.com';
 const HFH_URL=''; /* paste the Hero For Hire (Royal Road) link here to show the Read it button */
@@ -852,6 +961,7 @@ if(HFH_URL){const h=document.getElementById('hfh-link');h.href=HFH_URL;h.hidden=
     var d=new FormData(form),subject='BORO HQ enquiry: '+d.get('type');
     var body='Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\nProject: '+d.get('type')+'\n\n'+d.get('message');
     status.innerHTML='Your email app should open with your message ready. If nothing opens, email <a href="mailto:'+EMAIL+'">'+EMAIL+'</a> or <a href="https://wa.me/233596567890" rel="noopener">message me on WhatsApp</a>.';
+    [status,form.querySelector('button[type=submit]')].forEach(function(el){if(!el)return;el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')});
     window.location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   });
 })();
