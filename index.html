@@ -685,6 +685,14 @@ body{
 @media(max-width:600px){.appshow-features{grid-template-columns:minmax(0,1fr)}.appshow-cta .dl-main,.appshow-cta .dl-alt{width:100%;justify-content:center}.appshow-float{width:70%}}
 @media(prefers-reduced-motion:reduce){.dl-main{transition:none}.dl-main:hover{transform:none}}
 @media(forced-colors:active){.dl-main,.dl-alt,.appshow-features li{border:2px solid ButtonText}}
+
+/* V24 single screenshot */
+.appshow-visual{padding:0}
+
+/* V25 two designs on the homepage */
+.design-two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}
+.design-cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:560px){.design-two{grid-template-columns:minmax(0,1fr)}.design-cta .btn{width:100%;justify-content:center}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -701,7 +709,7 @@ body{
 <header class="topbar">
   <a class="logo" href="#home" aria-label="Boro HQ home">BORO<span>.</span>HQ</a>
   <nav class="nav" id="nav">
-    <a href="#apps">Applications</a><a href="#projects">Projects</a><a href="#designs">Designs</a><a href="#services">Services</a><a href="#more">More</a><a href="#about">About</a><a class="nav-cta" href="#contact">Hire me ↗</a>
+    <a href="#apps">Applications</a><a href="#designs">Designs</a><a href="#services">Services</a><a href="#more">More</a><a href="#about">About</a><a class="nav-cta" href="#contact">Hire me ↗</a>
   </nav>
   <button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 </header>
@@ -712,7 +720,7 @@ body{
     <div class="eyebrow">Websites &amp; software · Ghana</div>
     <h1>I build<br><em>websites</em><br>that <span class="marked">work.</span></h1>
     <p class="hero-lede">I am Boro, a freelance web developer in Ghana. Websites for businesses and people are my main work, with software and graphics alongside. StudyDesk is live for Windows, and this site is built from scratch. Take a look, or hire me to build yours.</p>
-    <div class="actions"><a class="btn primary" href="#projects">See the work <span>↗</span></a><a class="btn secondary" href="#contact">Hire me</a></div>
+    <div class="actions"><a class="btn primary" href="#apps">See the work <span>↗</span></a><a class="btn secondary" href="#contact">Hire me</a></div>
   </div>
   
 <div class="hero-art boro-workbench" role="group" aria-label="Illustrative BORO digital workspace">
@@ -752,65 +760,25 @@ body{
       </div>
       <p class="app-note" id="release-line">Version <span id="ver">1.0.0</span> | Installer size <span id="size">on GitHub</span>. Portable runs without installing.</p>
       <p class="app-note" id="release-note" role="status" aria-live="polite"></p>
-      <p class="app-note">If Windows shows a SmartScreen warning, click <strong>More info</strong>, then <strong>Run anyway</strong>. On your phone, open the browser version and choose Add to Home Screen. <a class="text-link alt" href="https://github.com/itzboro/StudyDesk" target="_blank" rel="noopener">Source code</a></p>
+      <p class="app-note">If Windows shows a SmartScreen warning, click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
     </div>
     <div class="appshow-visual">
       <div class="appshow-window">
         <div class="appshow-bar"><i></i><i></i><i></i><span>StudyDesk</span></div>
         <img src="img/studydesk-dashboard.webp" width="1000" height="594" loading="lazy" decoding="async" alt="StudyDesk dashboard showing the next lecture, today's classes and progress">
       </div>
-      <div class="appshow-window appshow-float">
-        <div class="appshow-bar"><i></i><i></i><i></i><span>Timetable</span></div>
-        <img src="img/studydesk-timetable.webp" width="1000" height="594" loading="lazy" decoding="async" alt="StudyDesk weekly timetable with classes by day">
-      </div>
     </div>
   </div>
-  <ul class="appshow-features">
-    <li><strong>Timetable</strong><span>Every class by day and week, with the next lecture counting down.</span></li>
-    <li><strong>Tasks</strong><span>Assignments and deadlines in one list, so nothing sneaks up on you.</span></li>
-    <li><strong>Pomodoro timer</strong><span>Focused study sessions, with the time you studied tracked.</span></li>
-    <li><strong>Attendance</strong><span>Mark the classes you attended and see where you stand.</span></li>
-    <li><strong>Notes and materials</strong><span>Course notes and files kept next to the course they belong to.</span></li>
-    <li><strong>Backup</strong><span>One tap to back up everything, so your semester is safe.</span></li>
-  </ul>
 </section>
 
-<section class="section projects" id="projects">
-  <div class="section-head"><div><div class="kicker">02 / Selected work</div><h2>Real things,<br>built and live.</h2></div><p class="section-intro">What each project is, what I built, and where you can open it.</p></div>
-  <div class="proj-grid">
-    <article class="proj-card">
-      <div class="kicker">Software / Live</div>
-      <h3>StudyDesk</h3>
-      <p>A student dashboard for timetable, tasks, Pomodoro timer, attendance and notes. It runs offline and keeps your data on your own device.</p>
-      <p class="proj-built"><strong>What I built</strong> The whole app: design, code, the Windows installer and the web version. Made with HTML, CSS and JavaScript, packaged with Electron.</p>
-      <div class="actions"><a class="btn secondary" href="#apps">See the app</a><a class="btn secondary" href="https://github.com/itzboro/StudyDesk" target="_blank" rel="noopener">Source code</a></div>
-    </article>
-    <article class="proj-card">
-      <div class="kicker">Web / Live</div>
-      <h3>This website</h3>
-      <p>BORO HQ is written from scratch as one HTML file and hosted free on GitHub Pages. It works on phones, loads fast, and checks GitHub for the newest StudyDesk release.</p>
-      <p class="proj-built"><strong>What I built</strong> Design, code, accessibility fixes and search setup.</p>
-      <div class="actions"><a class="btn secondary" href="https://github.com/itzboro/itzboro.github.io" target="_blank" rel="noopener">View the code</a></div>
-    </article>
-    <article class="proj-card">
-      <div class="kicker">Design / Samples</div>
-      <h3>Flyers and posters</h3>
-      <p>Funeral posters, church flyers and event flyers in the styles Ghanaian clients ask for. The names and details in the samples are made up.</p>
-      <p class="proj-built"><strong>What I made</strong> Four sample designs, from a formal tribute poster to a loud festival flyer.</p>
-      <div class="actions"><a class="btn secondary" href="#designs">See the designs</a></div>
-    </article>
-  </div>
-</section>
 
 <section class="section designs" id="designs">
-  <div class="section-head"><div><div class="kicker">Design / Flyers and graphics</div><h2>Flyers that<br>get noticed.</h2></div><p class="section-intro">Sample work in the styles Ghanaian clients ask for most. All names, dates and numbers are made up. Send me your details and I will make yours.</p></div>
-  <div class="design-grid">
+  <div class="section-head"><div><div class="kicker">Design / Flyers and graphics</div><h2>Flyers that<br>get noticed.</h2></div><p class="section-intro">Sample flyers in the styles Ghanaian clients ask for most. All names, dates and numbers are made up.</p></div>
+  <div class="design-grid design-two">
     <button type="button" class="design-card" data-full="img/elder-funeral.webp" data-title="Elder tribute poster" data-note="Red and gold with a large frameless portrait, family blocks and the full programme." aria-label="View larger: Elder tribute poster"><span class="design-img"><img src="img/elder-funeral-thumb.webp" width="532" height="760" loading="lazy" decoding="async" alt="Sample funeral poster: Elder tribute poster"></span><span class="design-meta"><span class="kicker">Funeral poster / Sample</span><strong>Elder tribute poster</strong><small>Red and gold with a large frameless portrait, family blocks and the full programme.</small></span></button>
-    <button type="button" class="design-card" data-full="img/young-funeral.webp" data-title="Young person tribute poster" data-note="Bold red banner, short text and a large name for a quick read." aria-label="View larger: Young person tribute poster"><span class="design-img"><img src="img/young-funeral-thumb.webp" width="560" height="725" loading="lazy" decoding="async" alt="Sample funeral poster: Young person tribute poster"></span><span class="design-meta"><span class="kicker">Funeral poster / Sample</span><strong>Young person tribute poster</strong><small>Bold red banner, short text and a large name for a quick read.</small></span></button>
-    <button type="button" class="design-card" data-full="img/church-revival.webp" data-title="Revival programme flyer" data-note="Speaker, theme, host, dates and venue in one clean square." aria-label="View larger: Revival programme flyer"><span class="design-img"><img src="img/church-revival-thumb.webp" width="560" height="560" loading="lazy" decoding="async" alt="Sample church flyer: Revival programme flyer"></span><span class="design-meta"><span class="kicker">Church flyer / Sample</span><strong>Revival programme flyer</strong><small>Speaker, theme, host, dates and venue in one clean square.</small></span></button>
     <button type="button" class="design-card" data-full="img/party-festival.webp" data-title="Youth festival flyer" data-note="Loud colour, a chunky title and a clear ticket call to action." aria-label="View larger: Youth festival flyer"><span class="design-img"><img src="img/party-festival-thumb.webp" width="560" height="700" loading="lazy" decoding="async" alt="Sample event flyer: Youth festival flyer"></span><span class="design-meta"><span class="kicker">Event flyer / Sample</span><strong>Youth festival flyer</strong><small>Loud colour, a chunky title and a clear ticket call to action.</small></span></button>
   </div>
-  <p class="design-cta"><a class="btn primary" href="#contact">Order a flyer <span>↗</span></a></p>
+  <p class="design-cta"><a class="btn primary" href="designs.html">See all designs <span>↗</span></a><a class="btn secondary" href="#contact">Order a flyer</a></p>
 </section>
 <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
   <div class="lb-inner"><button type="button" class="lb-close" id="lb-close" aria-label="Close preview">Close ✕</button><img id="lb-img" src="" alt=""><div class="lb-cap"><strong id="lb-title"></strong><span id="lb-note"></span></div></div>
